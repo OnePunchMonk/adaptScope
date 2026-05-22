@@ -1,0 +1,27 @@
+model:
+  name: dinov2_vitb14
+data:
+  root: ./data
+  labels_csv: labels.csv
+  image_col: image
+  label_col: label
+few_shot:
+  k_per_class: 8
+  val_fraction: 0.2
+  test_fraction: 0.0
+  seed: 13
+audit:
+  layers: all
+  cache_features: true
+peft:
+  method: reg_peft_lora
+  target_modules: [query, value]
+  rank_choices: [2, 4, 8, 16]
+  default_rank: 4
+train:
+  batch_size: 8
+  epochs: 5
+  lr: 0.001
+  device: auto
+output:
+  run_dir: runs/bench_classification
